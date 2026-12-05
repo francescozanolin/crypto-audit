@@ -30,10 +30,10 @@ explicitly authorised targets. Keep documentation examples synthetic.
 ## Validation and release changes
 
 Run checks locally. Do not add or invoke CI services or GitHub Actions for this
-project. Use the same interpreter for optional dependencies and validation:
+project. Install the locked optional dependencies into the interpreter used for validation:
 
 ```bash
-python3.13 -m pip install -r requirements-validation.txt -r requirements-xml.txt
+python3.13 -m pip install --require-hashes -r requirements.lock
 ```
 
 ```bash
@@ -42,6 +42,12 @@ python3.13 -m unittest discover -s tests -v
 
 ```bash
 python3.13 validate_bom.py examples/cbom.example.json
+```
+
+Regenerate `requirements.lock` with uv after changing either feature requirements file. Review the resolved versions and hashes, then test in a fresh environment.
+
+```bash
+uv --no-config pip compile --universal --python-version 3.12 --generate-hashes --no-emit-index-url --output-file requirements.lock requirements-xml.txt requirements-validation.txt
 ```
 
 Record actual results, skipped checks, and unresolved limitations in

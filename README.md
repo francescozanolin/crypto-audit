@@ -1,6 +1,6 @@
 # Crypto Audit & CBOM Scanner 3.3
 
-**Inventory cryptographic dependencies for post-quantum migration planning, with CycloneDX 1.7 export.** Initial release 3.3.0, 5 December 2026.
+**Inventory cryptographic dependencies for post-quantum migration planning, with CycloneDX 1.7 export.** Release 3.3.1, 5 December 2026.
 
 The tool collects evidence from network services, certificates and other local files, assigns an operational priority, and produces a Cryptography Bill of Materials (CBOM) in CycloneDX 1.7 JSON, alongside technical JSON and CSV reports. It can identify, for example, TLS services that depend on a CA with a P-256 key, classical algorithms still advertised by SSH, DNSSEC keys, and CMS signatures used to distribute software or firmware.
 
@@ -54,6 +54,12 @@ OpenSSL must be available in `PATH` to inspect certificates, CMS and TLS. Post-q
 | `nmap`, with the `ike-version` script available | Only when `--ike-discovery` is requested |
 
 UDP IKE discovery may require additional Nmap privileges. Other modules do not require administrative privileges. The package does not install programs or change the configuration of examined systems.
+
+The repository root also includes `requirements.lock`, which pins all direct and transitive Python dependencies and their distribution hashes. Use it for a reproducible installation of both optional feature groups; it is not required for standard-library-only usage.
+
+```bash
+python3.13 -m pip install --require-hashes -r requirements.lock
+```
 
 ## Quick start
 

@@ -1,8 +1,10 @@
 # Changelog
 
-## 3.3.1 (unreleased)
+## 3.3.1, 5 December 2026
 
 - Harden SAML and Nmap IKE XML parsing with defusedxml. Enforce an 8 MiB input limit and reject DTDs, entity declarations, and external references. XML features report an error if their parser dependency is missing.
+
+- Add a root `requirements.lock` with pinned direct and transitive Python dependencies and distribution hashes for reproducible installs and dependency scanning.
 
 ## 3.3.0, initial release, 5 December 2026
 

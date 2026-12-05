@@ -1,6 +1,6 @@
 # HELP: complete operator guide
 
-Crypto Audit & CBOM Scanner, initial release 3.3.0, 5 December 2026.
+Crypto Audit & CBOM Scanner, release 3.3.1, 5 December 2026.
 
 This guide describes accepted inputs, commands and result interpretation for every module. See [README.md](README.md) for the project overview, requirements and responsibilities of the Python files. The official baseline is the `main` branch of [francescozanolin/crypto-audit](https://github.com/francescozanolin/crypto-audit).
 
