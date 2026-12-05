@@ -314,11 +314,13 @@ The program rejects private or symmetric material, including the JWK parameters 
 
 ### SAML
 
+Install `requirements-xml.txt` in the same Python environment that runs the scanner. Live `--ike-discovery` also requires this dependency. Without it, XML collection reports an error rather than falling back to an insecure parser.
+
 ```bash
 python3 crypto_audit.py --modules auth --saml inventory/idp-metadata.xml --saml inventory/sp-metadata.xml --out audit-saml
 ```
 
-The parser extracts X.509 certificates from `KeyDescriptor` elements in SAML 2.0 metadata. It does not verify the XML signature, metadata origin, trust-relationship configuration or a SAML response. Documents containing DTDs/entities are rejected even when they use an XML encoding other than UTF-8.
+The parser extracts X.509 certificates from `KeyDescriptor` elements in SAML 2.0 metadata. It does not verify the XML signature, metadata origin, trust-relationship configuration or a SAML response. The hardened parser rejects DTDs, entity declarations and external references; the 8 MiB input limit also applies to Nmap XML output. Only Nmap's fixed, empty `nmaprun` preamble marker is removed before parsing.
 
 ### Kerberos, RADIUS and other systems
 

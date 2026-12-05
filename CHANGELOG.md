@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1 (unreleased)
+
+- Harden SAML and Nmap IKE XML parsing with defusedxml. Enforce an 8 MiB input limit and reject DTDs, entity declarations, and external references. XML features report an error if their parser dependency is missing.
+
 ## 3.3.0, initial release, 5 December 2026
 
 ### Official source and language

@@ -1,6 +1,6 @@
 # Evidence-to-CycloneDX mapping
 
-Crypto Audit & CBOM Scanner 3.3.0. Target specification: **CycloneDX 1.7 JSON**. Reviewed on 5 December 2026.
+Crypto Audit & CBOM Scanner 3.3.1. Target specification: **CycloneDX 1.7 JSON**. Reviewed on 5 December 2026.
 
 ## 1. Purpose and scope
 

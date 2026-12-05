@@ -17,7 +17,7 @@
         {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0",
+          "version": "3.3.1",
           "bom-ref": "urn:uuid:c1fac1e5-3a93-54cc-8c9a-39c4eb2c839b"
         }
       ]
@@ -477,7 +477,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",
@@ -493,7 +493,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",
@@ -509,7 +509,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",
@@ -525,7 +525,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",
@@ -541,7 +541,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",
@@ -557,7 +557,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",
@@ -574,7 +574,7 @@
         "component": {
           "type": "application",
           "name": "Crypto Audit & CBOM Scanner",
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       },
       "timestamp": "2026-12-05T05:49:49Z",

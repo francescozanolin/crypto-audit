@@ -22,7 +22,7 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any, TypeVar
 
-VERSION = "3.3.0"
+VERSION = "3.3.1"
 POLICY_ID = "local-crypto-triage-3.3"
 PRIORITIES = ("P1", "P2", "UNKNOWN", "P3", "P4")
 MAX_INPUT_BYTES = 32 * 1024 * 1024

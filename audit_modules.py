@@ -19,9 +19,9 @@ import struct
 import subprocess
 import tempfile
 import time
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+from xml.etree.ElementTree import Element, ParseError
 
 from audit_common import (
     VERSION,
@@ -603,8 +603,15 @@ def jwks(path: Path) -> list[dict]:
         return [_failure("auth", str(path), str(error))]
 
 
-def parse_safe_xml(data: bytes) -> ET.Element:
-    """Reject DTDs/entities after decoding, including UTF-16/32 XML."""
+def parse_safe_xml(data: bytes) -> Element:
+    """Parse bounded XML without DTDs, entities, or external references."""
+    if len(data) > MAX_METADATA_BYTES:
+        raise ValueError("XML input exceeds the 8 MiB metadata limit")
+    try:
+        from defusedxml.ElementTree import fromstring
+        from defusedxml.common import DefusedXmlException
+    except ImportError as error:
+        raise ValueError("XML parsing requires defusedxml; install requirements-xml.txt") from error
     if data.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
         encoding = "utf-32"
     elif data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
@@ -622,9 +629,10 @@ def parse_safe_xml(data: bytes) -> ET.Element:
     text = data.decode(encoding)
     if "\x00" in text:
         raise ValueError("Unsupported XML encoding or embedded NUL")
-    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.I):
-        raise ValueError("XML DTD and entity declarations are not permitted")
-    return ET.fromstring(text)
+    try:
+        return fromstring(text, forbid_dtd=True, forbid_entities=True, forbid_external=True)
+    except DefusedXmlException as error:
+        raise ValueError("XML DTDs, entity declarations, and external references are not permitted") from error
 
 
 def saml_scan(path: Path) -> list[dict]:
@@ -654,7 +662,7 @@ def saml_scan(path: Path) -> list[dict]:
                         )
                     )
         return rows or [_not_assessed("auth", str(path), "No SAML KeyDescriptor certificate found")]
-    except (OSError, ValueError, ET.ParseError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, ParseError, subprocess.SubprocessError) as error:
         return [_failure("auth", str(path), str(error))]
 
 
@@ -737,9 +745,15 @@ def ike_discovery(task: tuple[str, float]) -> list[dict]:
         if result.returncode:
             raise ValueError(f"nmap exited with status {result.returncode}; check local UDP-scan privileges and NSE availability")
         # Nmap emits a harmless <!DOCTYPE nmaprun>; no entity expansion is needed.
-        xml = result.stdout.decode("utf-8")
-        xml = re.sub(r"<!DOCTYPE\s+nmaprun\s*>", "", xml)
-        root = parse_safe_xml(xml.encode("utf-8"))
+        xml = result.stdout
+        if len(xml) > MAX_METADATA_BYTES:
+            raise ValueError("Nmap XML output exceeds the 8 MiB metadata limit")
+        xml = re.sub(
+            rb"\A((?:<\?xml[ \t\r\n][^?]*\?>)?[ \t\r\n]*)"
+            rb"<!DOCTYPE[ \t\r\n]+nmaprun[ \t\r\n]*>",
+            rb"\g<1>", xml, count=1,
+        )
+        root = parse_safe_xml(xml)
         rows = []
         for host in root.findall("host"):
             addresses = {address.get("addr") for address in host.findall("address")}
@@ -759,5 +773,5 @@ def ike_discovery(task: tuple[str, float]) -> list[dict]:
                     )
                 )
         return rows or [_not_assessed("ipsec", asset, "No matching IKE discovery result observed")]
-    except (OSError, ValueError, ET.ParseError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, ParseError, subprocess.SubprocessError) as error:
         return [_failure("ipsec", asset, str(error))]

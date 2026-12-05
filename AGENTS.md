@@ -13,9 +13,9 @@ Use `crypto_audit.py` and `tls_pqc_audit.py` as the command-line entry points.
 
 ## Scope and implementation
 
-Prefer small, direct functions and the standard library. The optional schema
-validator is the only Python dependency group currently distributed. Keep
-network concurrency, subprocess execution, and input reads bounded. Do not
+Prefer small, direct functions and the standard library. Scope the schema-validation
+and hardened XML dependencies to features that need them. Keep network
+concurrency, subprocess execution, and input reads bounded. Do not
 introduce frameworks or services without a concrete requirement.
 
 Preserve the distinction between observed, advertised, artifact-derived, and
@@ -33,7 +33,7 @@ Run checks locally. Do not add or invoke CI services or GitHub Actions for this
 project. Use the same interpreter for optional dependencies and validation:
 
 ```bash
-python3.13 -m pip install -r requirements-validation.txt
+python3.13 -m pip install -r requirements-validation.txt -r requirements-xml.txt
 ```
 
 ```bash

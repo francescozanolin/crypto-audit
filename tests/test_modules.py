@@ -231,6 +231,31 @@ class MetadataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             modules.parse_safe_xml(("  " + xml).encode("utf-16-le"))
 
+    def test_xml_accepts_supported_encodings_and_literal_comments(self):
+        xml = '<?xml version="1.0"?><!-- <!DOCTYPE is literal here -->' \
+              '<root label="safe &amp; sound"/>'
+        for encoding in ("utf-8", "utf-8-sig", "utf-16", "utf-32"):
+            with self.subTest(encoding=encoding):
+                self.assertEqual(modules.parse_safe_xml(xml.encode(encoding)).get("label"), "safe & sound")
+
+    def test_xml_rejects_bare_doctype(self):
+        with self.assertRaisesRegex(ValueError, "XML DTDs"):
+            modules.parse_safe_xml(b"<!DOCTYPE root><root/>")
+
+    def test_xml_size_checked_before_parsing(self):
+        with patch.object(modules, "MAX_METADATA_BYTES", 7):
+            self.assertEqual(modules.parse_safe_xml(b"<root/>").tag, "root")
+            with self.assertRaisesRegex(ValueError, "metadata limit"):
+                modules.parse_safe_xml(b"<root/> ")
+
+    def test_saml_reports_missing_hardened_parser(self):
+        path = self.directory / "metadata.xml"
+        path.write_text("<root/>")
+        with patch.dict("sys.modules", {"defusedxml.ElementTree": None}):
+            rows = modules.saml_scan(path)
+        self.assertEqual(rows[0]["status"], "ERROR")
+        self.assertIn("requirements-xml.txt", rows[0]["detail"])
+
     def test_saml_requires_metadata_namespace(self):
         path = self.directory / "metadata.xml"
         path.write_text("<root/>")

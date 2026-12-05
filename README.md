@@ -35,7 +35,13 @@ Use `tls` or `ssh` to examine a device's HTTPS or SSH management interface, incl
 
 ## Requirements
 
-Collection and BOM generation use the Python standard library. Python 3.12 or later is sufficient for non-TLS modules; TLS requires Python 3.13 or later for the public certificate-chain APIs. Choose Python 3.13 or later to use every module.
+Collection and BOM generation generally use the Python standard library. The `--saml` and `--ike-discovery` XML paths require the hardened parser in `requirements-xml.txt`; other paths do not require it. Install it in the Python environment that runs the scanner:
+
+```bash
+python3.13 -m pip install -r requirements-xml.txt
+```
+
+Python 3.12 or later is sufficient for non-TLS modules; TLS requires Python 3.13 or later for the public certificate-chain APIs. Choose Python 3.13 or later to use every module.
 
 Full validation against the official JSON schemas is optional and requires the packages in `requirements-validation.txt`. CycloneDX schemas and their subschemas are included in `schemas/`: validation works offline and does not download schemas during the audit.
 
@@ -162,7 +168,7 @@ TLS status `REVIEW_REQUIRED` identifies root status that needs review. `PQC_MIGR
 | `tests/` | Locally executable regression tests |
 | `examples/` | Fictional and public inputs, plus an example BOM for inspection and validation |
 
-Responsibilities are separated without introducing frameworks, databases or dynamic extension mechanisms. Checks cover malformed inputs, protocol parsers, operational limits and classification when parameters are missing. Run the tests locally:
+Responsibilities are separated without introducing frameworks, databases or dynamic extension mechanisms. Checks cover malformed inputs, protocol parsers, operational limits and classification when parameters are missing. Install the XML and optional schema-validation dependencies for the complete suite, then run the tests locally:
 
 ```bash
 python3 -m unittest discover -s tests -v

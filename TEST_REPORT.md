@@ -1,4 +1,17 @@
-# Verification report for version 3.3.0
+# Verification report for version 3.3.1 (unreleased)
+
+Date: 5 December 2026. Scope: hardened XML parsing for SAML metadata and Nmap IKE discovery. The local Python 3.13.15 / OpenSSL 3.6.5 run used defusedxml 0.7.1, jsonschema 4.26.0, and referencing 0.37.0. No production infrastructure was scanned.
+
+| Check | Outcome |
+|---|---|
+| Local unittest suite | 100 passed, 1 skipped: local OpenSSH server tools unavailable |
+| CLI checks with Python -S and no optional packages | 10 passed |
+| Distributed example BOM | Official CycloneDX 1.7 schemas and local references passed |
+| Python dependency consistency | pip check passed |
+
+XML regressions cover well-formed documents in supported encodings, the DTD and size boundaries, missing parser dependencies, a generated certificate embedded in SAML metadata, and a simulated Nmap result. No live Nmap discovery was run. Reproduce the suite with both requirements-xml.txt and requirements-validation.txt installed.
+
+## Historical verification report for version 3.3.0
 
 Date: 5 December 2026. Scope: the official English baseline of Crypto Audit & CBOM Scanner 3.3.0 in [francescozanolin/crypto-audit](https://github.com/francescozanolin/crypto-audit), with CycloneDX 1.7 JSON export.
 

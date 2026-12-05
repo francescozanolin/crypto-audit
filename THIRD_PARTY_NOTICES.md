@@ -32,10 +32,9 @@ are synthetic.
 
 ## External dependencies
 
-Python, OpenSSL, OpenSSH, `dig`, `nmap`, and optional validation packages are
+Python, OpenSSL, OpenSSH, `dig`, `nmap`, the defusedxml parser, and optional validation packages are
 external dependencies with their own licences. Their implementations are not
-vendored in this repository. `requirements-validation.txt` lists optional Python
-packages; installing them does not replace their own licence terms.
+vendored in this repository. `requirements-validation.txt` and `requirements-xml.txt` list feature-specific Python packages; installing them does not replace their own licence terms.
 
 Project and standards names identify provenance or interoperability targets.
 No endorsement or certification by the named organisations is implied.
