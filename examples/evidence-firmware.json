@@ -1,0 +1,16 @@
+[
+  {
+    "module": "firmware",
+    "asset": "example-switch",
+    "kind": "signature",
+    "algorithm": "RSA",
+    "bits": 2048,
+    "product": "Demonstration model",
+    "version": "Demonstration version",
+    "owner": "Owner to be assigned",
+    "criticality": "high",
+    "internet_facing": false,
+    "long_term": true,
+    "evidence": "FICTIONAL EXAMPLE: algorithm reported in the vendor manifest"
+  }
+]

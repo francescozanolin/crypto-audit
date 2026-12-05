@@ -1,0 +1,13 @@
+[
+  {
+    "module": "ipsec",
+    "asset": "vpn.example.invalid",
+    "kind": "kex",
+    "algorithm": "diffie-hellman-group14-sha256",
+    "bits": 2048,
+    "owner": "Demonstration network team",
+    "internet_facing": true,
+    "long_term": true,
+    "evidence": "FICTIONAL EXAMPLE: group reported in an exported IKE proposal"
+  }
+]

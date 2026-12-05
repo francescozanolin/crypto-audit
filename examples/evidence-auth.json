@@ -1,0 +1,10 @@
+[
+  {
+    "module": "auth",
+    "asset": "example-kerberos-service",
+    "kind": "symmetric",
+    "algorithm": "AES-256",
+    "bits": 256,
+    "evidence": "FICTIONAL EXAMPLE: primitive declared in the Kerberos profile; not a complete protocol assessment"
+  }
+]

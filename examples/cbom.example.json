@@ -1,0 +1,626 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:ed75c2e1-748d-4df5-a898-f372e88a1d70",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T05:49:49Z",
+    "lifecycles": [
+      {
+        "name": "cryptographic-inventory",
+        "description": "Inventory from public artifacts and imported declarations; operational deployment not asserted."
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0",
+          "bom-ref": "urn:uuid:c1fac1e5-3a93-54cc-8c9a-39c4eb2c839b"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "crypto-audit:policy",
+        "value": "local-crypto-triage-3.3"
+      },
+      {
+        "name": "crypto-audit:observation-count",
+        "value": "7"
+      },
+      {
+        "name": "crypto-audit:scope",
+        "value": "{\"modules\":[\"ipsec\",\"pki\",\"software\",\"firmware\",\"network\",\"auth\",\"wifi\"],\"subnet\":null,\"zones\":[]}"
+      },
+      {
+        "name": "crypto-audit:coverage",
+        "value": "[{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"ipsec\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0},{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"pki\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0},{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"software\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0},{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"firmware\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0},{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"network\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0},{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"auth\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0},{\"assets\":1,\"detail\":\"\",\"errors\":0,\"module\":\"wifi\",\"not_assessed\":0,\"observations\":1,\"status\":\"COMPLETED\",\"unknown_priorities\":0,\"unreachable\":0}]"
+      },
+      {
+        "name": "crypto-audit:assessment-note",
+        "value": "Local priorities, observations and declarations do not establish signature validity, exhaustive coverage or CNSA compliance."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:1be2c918-8a86-59fc-8349-bddcdcda664e",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "3072"
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-audit:key-bits",
+          "value": "3072"
+        },
+        {
+          "name": "crypto-audit:kind",
+          "value": "signature"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "urn:uuid:36ad9e99-7052-519b-8829-e25bbf700e86",
+      "name": "example-application",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "example-application"
+        },
+        {
+          "name": "crypto-audit:declared-version",
+          "value": "Demonstration version"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "software"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P2"
+        },
+        {
+          "name": "crypto-audit:product",
+          "value": "Demonstration application"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:39a03539-a1c3-5b1f-9b47-86172b6c907a",
+      "name": "AES-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "algorithmFamily": "AES",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-audit:key-bits",
+          "value": "256"
+        },
+        {
+          "name": "crypto-audit:kind",
+          "value": "symmetric"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "urn:uuid:3f8a5f5f-041a-5a8e-802a-62de45f20926",
+      "name": "example-router",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "example-router"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "network"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P1"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:485f528b-42f7-5730-91fe-4d0e39c925f1",
+      "name": "diffie-hellman-group14-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "algorithmFamily": "FFDH",
+          "parameterSetIdentifier": "diffie-hellman-group14-sha256"
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-audit:key-bits",
+          "value": "2048"
+        },
+        {
+          "name": "crypto-audit:kind",
+          "value": "kex"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:5055265d-0ba0-5480-b32e-88eaeff7a6e2",
+      "name": "IPSEC",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ipsec",
+          "relatedCryptographicAssets": [
+            {
+              "type": "algorithm",
+              "ref": "urn:uuid:485f528b-42f7-5730-91fe-4d0e39c925f1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:5b788d28-f1ee-5110-8190-08292035126b",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-audit:key-bits",
+          "value": "2048"
+        },
+        {
+          "name": "crypto-audit:kind",
+          "value": "key"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:aefbd1bd-66eb-5e40-a806-25550cd0b004",
+      "name": "ecdsa-sha2-nistp256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "algorithmFamily": "ECDSA",
+          "ellipticCurve": "nist/P-256"
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-audit:key-bits",
+          "value": "256"
+        },
+        {
+          "name": "crypto-audit:kind",
+          "value": "key"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "urn:uuid:b16df2dd-abcc-573b-ab59-3f8f6c5cdaad",
+      "name": "example-eap-server",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "example-eap-server"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "wifi"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P1"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    },
+    {
+      "type": "firmware",
+      "bom-ref": "urn:uuid:e31932ac-e80d-5912-83a2-8e330d265ccf",
+      "name": "example-switch",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "example-switch"
+        },
+        {
+          "name": "crypto-audit:criticality",
+          "value": "high"
+        },
+        {
+          "name": "crypto-audit:declared-version",
+          "value": "Demonstration version"
+        },
+        {
+          "name": "crypto-audit:internet_facing",
+          "value": "false"
+        },
+        {
+          "name": "crypto-audit:long_term",
+          "value": "true"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "firmware"
+        },
+        {
+          "name": "crypto-audit:owner",
+          "value": "Owner to be assigned"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P1"
+        },
+        {
+          "name": "crypto-audit:product",
+          "value": "Demonstration model"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "urn:uuid:f68a3b31-f211-5c5d-b9ea-57c0b1de27d6",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "crypto-audit:key-bits",
+          "value": "2048"
+        },
+        {
+          "name": "crypto-audit:kind",
+          "value": "signature"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "urn:uuid:fbf275a6-94be-57b1-b8a2-fca83c3e4ab1",
+      "name": "example-root-ca",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "example-root-ca"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "pki"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P1"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "urn:uuid:0010777f-d656-5626-b65d-ae5857ac12a6",
+      "name": "auth: example-kerberos-service",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "example-kerberos-service"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "auth"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P4"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:uuid:985284f8-b0f0-5cfb-828b-7f40a7e5618e",
+      "name": "ipsec: vpn.example.invalid",
+      "properties": [
+        {
+          "name": "crypto-audit:asset",
+          "value": "vpn.example.invalid"
+        },
+        {
+          "name": "crypto-audit:internet_facing",
+          "value": "true"
+        },
+        {
+          "name": "crypto-audit:long_term",
+          "value": "true"
+        },
+        {
+          "name": "crypto-audit:module",
+          "value": "ipsec"
+        },
+        {
+          "name": "crypto-audit:owner",
+          "value": "Demonstration network team"
+        },
+        {
+          "name": "crypto-audit:priority",
+          "value": "P1"
+        },
+        {
+          "name": "crypto-audit:source",
+          "value": "declared"
+        },
+        {
+          "name": "crypto-audit:status",
+          "value": "IMPORTED"
+        },
+        {
+          "name": "crypto-audit:verification",
+          "value": "not_verified"
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "compositions": [
+    {
+      "aggregate": "unknown"
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "urn:uuid:4cb44899-ce37-5887-a881-88e68a96f710",
+      "subjects": [
+        "urn:uuid:0010777f-d656-5626-b65d-ae5857ac12a6",
+        "urn:uuid:39a03539-a1c3-5b1f-9b47-86172b6c907a"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"AES-256\",\"asset\":\"example-kerberos-service\",\"bits\":256,\"criticality\":\"\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: primitive declared in the Kerberos profile; not a complete protocol assessment\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":5,\"internet_facing\":null,\"kind\":\"symmetric\",\"long_term\":null,\"module\":\"auth\",\"owner\":\"\",\"priority\":\"P4\",\"product\":\"\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"\"}"
+    },
+    {
+      "bom-ref": "urn:uuid:4e843bdf-ce25-54d4-8a44-39d8ef5d2b51",
+      "subjects": [
+        "urn:uuid:1be2c918-8a86-59fc-8349-bddcdcda664e",
+        "urn:uuid:36ad9e99-7052-519b-8829-e25bbf700e86"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"RSA\",\"asset\":\"example-application\",\"bits\":3072,\"criticality\":\"\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: algorithm documented by the signing system\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":2,\"internet_facing\":null,\"kind\":\"signature\",\"long_term\":null,\"module\":\"software\",\"owner\":\"\",\"priority\":\"P2\",\"product\":\"Demonstration application\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"Demonstration version\"}"
+    },
+    {
+      "bom-ref": "urn:uuid:6206b21c-674c-5d26-bc4c-a1fd916f69ea",
+      "subjects": [
+        "urn:uuid:5b788d28-f1ee-5110-8190-08292035126b",
+        "urn:uuid:b16df2dd-abcc-573b-ab59-3f8f6c5cdaad"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"RSA\",\"asset\":\"example-eap-server\",\"bits\":2048,\"criticality\":\"\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: public key of the EAP certificate; not a complete Wi-Fi assessment\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":6,\"internet_facing\":null,\"kind\":\"key\",\"long_term\":null,\"module\":\"wifi\",\"owner\":\"\",\"priority\":\"P1\",\"product\":\"\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"\"}"
+    },
+    {
+      "bom-ref": "urn:uuid:8cd2dcc6-19ad-57ac-a11b-9431f105a442",
+      "subjects": [
+        "urn:uuid:3f8a5f5f-041a-5a8e-802a-62de45f20926",
+        "urn:uuid:aefbd1bd-66eb-5e40-a806-25550cd0b004"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"ecdsa-sha2-nistp256\",\"asset\":\"example-router\",\"bits\":256,\"criticality\":\"\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: exported management-key algorithm\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":4,\"internet_facing\":null,\"kind\":\"key\",\"long_term\":null,\"module\":\"network\",\"owner\":\"\",\"priority\":\"P1\",\"product\":\"\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"\"}"
+    },
+    {
+      "bom-ref": "urn:uuid:c3fac037-4bb8-5884-b559-0ef5b4776606",
+      "subjects": [
+        "urn:uuid:e31932ac-e80d-5912-83a2-8e330d265ccf",
+        "urn:uuid:f68a3b31-f211-5c5d-b9ea-57c0b1de27d6"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"RSA\",\"asset\":\"example-switch\",\"bits\":2048,\"criticality\":\"high\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: algorithm reported in the vendor manifest\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":3,\"internet_facing\":false,\"kind\":\"signature\",\"long_term\":true,\"module\":\"firmware\",\"owner\":\"Owner to be assigned\",\"priority\":\"P1\",\"product\":\"Demonstration model\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"Demonstration version\"}"
+    },
+    {
+      "bom-ref": "urn:uuid:c7da87a2-9616-52b6-b40d-4613fca3baff",
+      "subjects": [
+        "urn:uuid:5b788d28-f1ee-5110-8190-08292035126b",
+        "urn:uuid:fbf275a6-94be-57b1-b8a2-fca83c3e4ab1"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"RSA\",\"asset\":\"example-root-ca\",\"bits\":2048,\"criticality\":\"\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: public key of the CA certificate\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":1,\"internet_facing\":null,\"kind\":\"key\",\"long_term\":null,\"module\":\"pki\",\"owner\":\"\",\"priority\":\"P1\",\"product\":\"\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"\"}"
+    },
+    {
+      "bom-ref": "urn:uuid:e482c08a-129b-5ae6-978e-a93c564fb2c7",
+      "subjects": [
+        "urn:uuid:485f528b-42f7-5730-91fe-4d0e39c925f1",
+        "urn:uuid:5055265d-0ba0-5480-b32e-88eaeff7a6e2",
+        "urn:uuid:985284f8-b0f0-5cfb-828b-7f40a7e5618e"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "Crypto Audit & CBOM Scanner",
+          "version": "3.3.0"
+        }
+      },
+      "timestamp": "2026-12-05T05:49:49Z",
+      "text": "{\"algorithm\":\"diffie-hellman-group14-sha256\",\"asset\":\"vpn.example.invalid\",\"bits\":2048,\"criticality\":\"\",\"curve\":\"\",\"detail\":\"FICTIONAL EXAMPLE: group reported in an exported IKE proposal\",\"evidence_file\":\"examples/evidence.example.json\",\"evidence_index\":0,\"internet_facing\":true,\"kind\":\"kex\",\"long_term\":true,\"module\":\"ipsec\",\"owner\":\"Demonstration network team\",\"priority\":\"P1\",\"product\":\"\",\"source\":\"declared\",\"status\":\"IMPORTED\",\"verification\":\"not_verified\",\"version\":\"\"}"
+    }
+  ],
+  "externalReferences": [
+    {
+      "type": "documentation",
+      "url": "https://cyclonedx.org/docs/1.7/json/"
+    },
+    {
+      "type": "documentation",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    },
+    {
+      "type": "documentation",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "type": "documentation",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "type": "documentation",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    },
+    {
+      "type": "documentation",
+      "url": "https://www.openssh.org/pq.html"
+    },
+    {
+      "type": "documentation",
+      "url": "https://www.iana.org/assignments/dns-sec-alg-numbers/"
+    },
+    {
+      "type": "documentation",
+      "url": "https://docs.openssl.org/3.5/man1/openssl-s_client/"
+    },
+    {
+      "type": "documentation",
+      "url": "https://docs.openssl.org/3.5/man1/openssl-cms/"
+    },
+    {
+      "type": "documentation",
+      "url": "https://nmap.org/nsedoc/scripts/ike-version.html"
+    }
+  ]
+}

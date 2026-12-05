@@ -1,0 +1,69 @@
+[
+  {
+    "module": "ipsec",
+    "asset": "vpn.example.invalid",
+    "kind": "kex",
+    "algorithm": "diffie-hellman-group14-sha256",
+    "bits": 2048,
+    "owner": "Demonstration network team",
+    "internet_facing": true,
+    "long_term": true,
+    "evidence": "FICTIONAL EXAMPLE: group reported in an exported IKE proposal"
+  },
+  {
+    "module": "pki",
+    "asset": "example-root-ca",
+    "kind": "key",
+    "algorithm": "RSA",
+    "bits": 2048,
+    "evidence": "FICTIONAL EXAMPLE: public key of the CA certificate"
+  },
+  {
+    "module": "software",
+    "asset": "example-application",
+    "kind": "signature",
+    "algorithm": "RSA",
+    "bits": 3072,
+    "product": "Demonstration application",
+    "version": "Demonstration version",
+    "evidence": "FICTIONAL EXAMPLE: algorithm documented by the signing system"
+  },
+  {
+    "module": "firmware",
+    "asset": "example-switch",
+    "kind": "signature",
+    "algorithm": "RSA",
+    "bits": 2048,
+    "product": "Demonstration model",
+    "version": "Demonstration version",
+    "owner": "Owner to be assigned",
+    "criticality": "high",
+    "internet_facing": false,
+    "long_term": true,
+    "evidence": "FICTIONAL EXAMPLE: algorithm reported in the vendor manifest"
+  },
+  {
+    "module": "network",
+    "asset": "example-router",
+    "kind": "key",
+    "algorithm": "ecdsa-sha2-nistp256",
+    "bits": 256,
+    "evidence": "FICTIONAL EXAMPLE: exported management-key algorithm"
+  },
+  {
+    "module": "auth",
+    "asset": "example-kerberos-service",
+    "kind": "symmetric",
+    "algorithm": "AES-256",
+    "bits": 256,
+    "evidence": "FICTIONAL EXAMPLE: primitive declared in the Kerberos profile; not a complete protocol assessment"
+  },
+  {
+    "module": "wifi",
+    "asset": "example-eap-server",
+    "kind": "key",
+    "algorithm": "RSA",
+    "bits": 2048,
+    "evidence": "FICTIONAL EXAMPLE: public key of the EAP certificate; not a complete Wi-Fi assessment"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "module": "network",
+    "asset": "example-router",
+    "kind": "key",
+    "algorithm": "ecdsa-sha2-nistp256",
+    "bits": 256,
+    "evidence": "FICTIONAL EXAMPLE: exported management-key algorithm"
+  }
+]

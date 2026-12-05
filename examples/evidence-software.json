@@ -1,0 +1,12 @@
+[
+  {
+    "module": "software",
+    "asset": "example-application",
+    "kind": "signature",
+    "algorithm": "RSA",
+    "bits": 3072,
+    "product": "Demonstration application",
+    "version": "Demonstration version",
+    "evidence": "FICTIONAL EXAMPLE: algorithm documented by the signing system"
+  }
+]

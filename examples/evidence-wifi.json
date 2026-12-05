@@ -1,0 +1,10 @@
+[
+  {
+    "module": "wifi",
+    "asset": "example-eap-server",
+    "kind": "key",
+    "algorithm": "RSA",
+    "bits": 2048,
+    "evidence": "FICTIONAL EXAMPLE: public key of the EAP certificate; not a complete Wi-Fi assessment"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "module": "pki",
+    "asset": "example-root-ca",
+    "kind": "key",
+    "algorithm": "RSA",
+    "bits": 2048,
+    "evidence": "FICTIONAL EXAMPLE: public key of the CA certificate"
+  }
+]
